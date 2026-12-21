@@ -1,0 +1,40 @@
+:root {
+  --yellow: #FFC83D; --blue: #5BB5E8; --coral: #FF6B5B; --mint: #6FD3A8; --lavender: #B79CF0;
+  --ink: #2D3142; --muted: #5B6070;
+}
+.stApp { background: #FFFDF9; }
+.block-container { max-width: 1050px; padding-top: 1.2rem; padding-bottom: 3rem; }
+h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
+
+.brand { font-size: 1.35rem; font-weight: 800; color: var(--coral); display: flex; align-items: center; gap: .5rem; }
+.brand .dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--coral); display: inline-block; }
+
+.hero { background: linear-gradient(135deg, #FFF4D6 0%, #E6F4FC 55%, #F1EAFF 100%); border-radius: 28px;
+        padding: 2.2rem 2rem; margin: .6rem 0 1.2rem; }
+.hero .tag { display: inline-block; background: #fff; border-radius: 999px; padding: .25rem .9rem;
+             font-weight: 700; color: var(--coral); font-size: .9rem; margin-bottom: .8rem; }
+.hero h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .7rem; }
+.hero p { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 34rem; }
+
+.card { background: #fff; border: 2px solid #F3E3C8; border-radius: 20px; padding: 1.1rem 1.2rem; height: 100%; }
+.card h4 { margin: .2rem 0 .3rem; color: var(--ink); }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.card .big { font-size: 2rem; }
+.step-num { display: inline-block; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; border-radius: 50%;
+            background: var(--coral); color: #fff; font-weight: 800; margin-bottom: .4rem; }
+
+.sheet { background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(45, 49, 66, .18); overflow: hidden; margin: 0 auto 1.2rem; max-width: 760px; }
+.sheet img { width: 100%; height: auto; display: block; }
+.page-label { text-align: center; color: var(--muted); font-size: .85rem; margin: .2rem 0 .3rem; }
+.fineprint { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 2rem; }
+
+div.stButton > button, div.stDownloadButton > button { border-radius: 999px; font-weight: 700; padding: .55rem 1.3rem; min-height: 2.8rem; }
+div.stButton > button[kind="primary"], div.stDownloadButton > button[kind="primary"] { box-shadow: 0 3px 0 #D9503F; }
+div[data-testid="stRadio"] label { font-size: 1rem; }
+
+@media (max-width: 640px) {
+  .hero { padding: 1.4rem 1.1rem; border-radius: 22px; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero p { font-size: 1rem; }
+  .block-container { padding-left: .8rem; padding-right: .8rem; }
+}
