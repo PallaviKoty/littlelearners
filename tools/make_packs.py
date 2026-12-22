@@ -34,7 +34,7 @@ DISCLAIMER = ("These activities are intended for playful early learning. Every c
 
 def make_ws(category, topic, age, theme, seed):
     """One validated worksheet, or None if that topic is not offered for this age."""
-    s = Settings(age=age, category=category, topic=topic, difficulty=1, count=10, theme=theme)
+    s = Settings(age=age, category=category, topic=topic, difficulty=1, count=20, theme=theme)
     try:
         return generate_worksheet(s, seed)
     except Exception as exc:
