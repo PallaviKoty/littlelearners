@@ -74,22 +74,15 @@ Only use the built-in fonts and plain characters (no emoji) inside the PDF drawi
 - **Child data**: only an optional first name, used only on the worksheet. Nothing is stored or sent.
 - **Avoided AGPL libraries** (such as PyMuPDF) to keep commercial use simple.
 
-## Paid PDF downloads (Payhip)
+## Selling on Payhip
 
-Previewing is free; the PDF download needs a Payhip license key (code in `core/payments.py`).
+Like the tinyplays app, products are fixed Payhip products opened with a link button (no license keys).
+Previewing worksheets is free. Printable packs are listed on the **Shop** page.
 
-1. In Payhip, add a **digital product** (e.g. "Worksheet Download Pass"). Under *Advanced options* tick
-   **Generate unique license keys for each sale**. Set the price in Payhip, not in the code.
-2. On the product's edit page, copy the **product secret key**. Copy the product's public link too.
-3. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in `PAYHIP_PRODUCT_SECRET`
-   and `PAYHIP_BUY_URL`. This file is git-ignored, so never commit it. (On Streamlit Cloud, paste the same
-   lines into the app's *Secrets* box.)
-4. Buyers get a key by email, paste it into the app and the download unlocks. Payhip disables keys on refund.
-5. To try the app without paying while developing, set the environment variable `LITTLELEARNERS_DEV_UNLOCK=1`.
-
-Payhip cannot create a product per generated worksheet, so sell fixed products instead: a download pass
-(keys) and themed bundles (ready-made PDF packs uploaded as normal Payhip products).
-
+1. Create each product in Payhip (digital product with the PDF uploaded) and copy its public link.
+2. Open `data/shop.py`, then fill in `url` (and `price`, `title`, `description`) for each pack.
+   A pack with an empty `url` shows "Coming soon". Prices are only text shown to visitors; Payhip sets the real price.
+3. Add more packs by adding another entry to `PACKS`.
 ## Putting it online later (deployment guide)
 
 1. Put the project in a GitHub repository (the `.gitignore` already excludes `.venv`).

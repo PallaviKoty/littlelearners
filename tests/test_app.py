@@ -40,11 +40,11 @@ def test_generate_another_changes_the_seed():
     assert not at.exception
 
 
-def test_download_is_locked_until_paid():
+def test_preview_links_to_shop_and_has_no_free_download():
     at = run_app()
     next(b for b in at.button if b.key == "cta").click().run()
     next(b for b in at.button if b.key == "make").click().run()
-    assert not at.exception
-    assert any(b.key == "dl_locked" and b.disabled for b in at.button)
     assert not at.get("download_button")
-
+    next(b for b in at.button if b.key == "shop_top").click().run()
+    assert not at.exception
+    assert at.session_state.page == "shop"

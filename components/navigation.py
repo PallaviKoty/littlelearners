@@ -10,13 +10,14 @@ def go(page):
 
 
 def render_nav():
-    left, right = st.columns([3, 2], vertical_alignment="center")
+    left, right = st.columns([2, 3], vertical_alignment="center")
     with left:
         st.markdown('<div class="brand"><span class="dot"></span>Little Steps Studio</div>', unsafe_allow_html=True)
     with right:
-        a, b = st.columns(2)
+        a, b, c = st.columns(3)
         a.button("Home", key="nav_home", on_click=go, args=("home",), width="stretch")
         b.button("Create", key="nav_create", on_click=go, args=("create",), width="stretch")
+        c.button("Shop", key="nav_shop", on_click=go, args=("shop",), width="stretch")
 
 
 def render_footer():

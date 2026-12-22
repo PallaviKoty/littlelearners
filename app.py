@@ -6,6 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 from components.navigation import go, render_footer, render_nav
+from components.shop import render_shop
 from components.worksheet_form import render_form
 from components.worksheet_preview import render_preview
 from core.models import Settings
@@ -42,7 +43,7 @@ def render_home():
     st.markdown("### How it works")
     steps = [("Choose", "Pick your child's age and what you'd like to practise."),
              ("Personalise", "Add a name, choose a theme and how many activities."),
-             ("Print and play", "Preview it, then download a PDF ready to print.")]
+             ("Print and play", "Preview it, then get printable packs to print at home.")]
     for col, (i, (head, text)) in zip(st.columns(3), enumerate(steps, 1)):
         col.markdown(f'<div class="card"><span class="step-num">{i}</span><h4>{head}</h4><p>{text}</p></div>',
                      unsafe_allow_html=True)
@@ -62,6 +63,8 @@ render_nav()
 page = st.session_state.page
 if page == "create":
     render_form()
+elif page == "shop":
+    render_shop()
 elif page == "preview":
     render_preview()
 else:
