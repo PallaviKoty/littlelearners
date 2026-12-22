@@ -1,6 +1,7 @@
 """On-screen preview of the worksheet (identical to the printable PDF) and the action buttons."""
 
 import base64
+from dataclasses import replace
 
 import streamlit as st
 
@@ -10,11 +11,15 @@ from components.navigation import go
 from components.storybook import heading
 
 
+PREVIEW_ACTIVITIES = 5
+
+
 @st.cache_data(show_spinner=False, max_entries=20)
 def _render(settings_key, seed):
     from core.models import Settings
     ws = generate_worksheet(Settings(**dict(settings_key)), seed)
-    return ws.title, worksheet_pdf(ws), worksheet_svgs(ws), page_counts(ws)
+    sample = replace(ws, activities=ws.activities[:PREVIEW_ACTIVITIES], settings=replace(ws.settings, answer_key=False))
+    return ws.title, worksheet_pdf(ws), worksheet_svgs(sample), page_counts(ws)
 
 
 def _show_pages(svgs, start_number):
@@ -43,13 +48,13 @@ def _download_box(s, pdf, title):
             st.download_button("Download PDF", pdf, file_name=_file_name(title), mime="application/pdf",
                                type="primary", icon=":material/download:", key="dl_pdf")
             return
-        st.markdown(f"**Download this worksheet ({s.count} activities): {tier.get('price', '')}**")
-        st.caption("Pay on Payhip, then paste the licence key from your receipt email below.")
+        label = f"Download full worksheet ({s.count} activities) · {tier.get('price', '')}"
         if tier.get("url"):
-            st.link_button("Buy on Payhip", tier["url"], type="primary", icon=":material/shopping_cart:")
+            st.link_button(label, tier["url"], type="primary", icon=":material/download:", key="buy_link")
         else:
-            st.button("Coming soon", disabled=True, key="buy_soon")
-        key = st.text_input("Licence key", key="license_input", placeholder="XXXXX-XXXXX-XXXXX-XXXXX")
+            st.button(label + " (coming soon)", disabled=True, key="buy_soon")
+        st.caption("You'll pay securely on Payhip. After paying, paste the licence key from your email below.")
+        key = st.text_input("Already paid? Licence key", key="license_input", placeholder="XXXXX-XXXXX-XXXXX-XXXXX")
         if st.button("Unlock download", key="unlock"):
             secret = lookup_secret(s.count, st.secrets) if _has_secrets() else ""
             if verify_license(key, secret):
@@ -86,17 +91,15 @@ def render_preview():
         st.button("Change settings", on_click=go, args=("create",), type="primary")
         return
 
-    summary = (f"{work_pages} page{'s' if work_pages != 1 else ''}"
-               + (f" + {key_pages} answer-key page{'s' if key_pages != 1 else ''}" if key_pages else "")
-               + " · This preview matches the printed worksheet.")
+    shown = min(PREVIEW_ACTIVITIES, s.count)
+    summary = (f"Free preview of the first {shown} of {s.count} activities. "
+               f"Download the full {work_pages}-page worksheet"
+               + (f" with {key_pages} answer-key page{'s' if key_pages != 1 else ''}" if key_pages else "") + ".")
     heading("Worksheet preview", title, summary)
     with st.container(key="preview_actions", horizontal=True, gap="small"):
-        st.button("Get printable packs", on_click=go, args=("shop",), type="primary", key="shop_top")
+        st.button("Get printable packs", on_click=go, args=("shop",), key="shop_top")
         st.button("Generate another", on_click=_another, key="again_top")
         st.button("Change settings", on_click=go, args=("create",), key="chg_top")
         st.button("New worksheet", on_click=_new, key="new_top")
     _download_box(s, pdf, title)
-    _show_pages(svgs[:work_pages], 1)
-    if key_pages:
-        with st.expander("Answer key (for grown-ups)"):
-            _show_pages(svgs[work_pages:], work_pages + 1)
+    _show_pages(svgs, 1)

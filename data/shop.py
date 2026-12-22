@@ -5,10 +5,10 @@ Prices here are only text for visitors; the real price is set in Payhip. An empt
 
 # Custom worksheet download, one Payhip product per activity count (fill in each `url`).
 CUSTOM_DOWNLOADS = {
-    5: {"price": "S$2", "url": ""},
-    10: {"price": "S$3.50", "url": ""},
-    15: {"price": "S$5", "url": ""},
-    20: {"price": "S$6", "url": ""},
+    5: {"price": "S$2", "url": "https://payhip.com/b/Q1YtZ"},
+    10: {"price": "S$3.50", "url": "https://payhip.com/b/7EwWe"},
+    15: {"price": "S$5", "url": "https://payhip.com/b/Wd3F8"},
+    20: {"price": "S$6", "url": "https://payhip.com/b/2lchH"},
 }
 
 PACKS = [
