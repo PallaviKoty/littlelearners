@@ -94,6 +94,10 @@ ol.story-steps { list-style: none; margin: 0; padding: 0; }
 .sample-sheet { max-width: 520px; }
 .sheet img { width: 100%; height: auto; display: block; }
 .page-label { text-align: center; color: var(--muted); font-size: .87rem; margin: 0 0 .6rem; }
+.preview-banner {
+  background: #fff1c8; border: 2px solid #e8c25a; border-radius: 999px; color: var(--ink);
+  font-weight: 700; text-align: center; padding: .65rem 1.2rem; margin: 1.4rem auto .8rem; max-width: 34rem;
+}
 .fineprint {
   color: var(--muted); border-top: 1px solid var(--line);
   font-size: .85rem; text-align: center; margin-top: 1.3rem; padding: 1rem 0;

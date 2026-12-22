@@ -98,8 +98,7 @@ def render_preview():
         return
 
     shown = min(PREVIEW_ACTIVITIES, s.count)
-    summary = (f"Free preview of the first {shown} of {s.count} activities. "
-               f"Download the full {work_pages}-page worksheet"
+    summary = (f"Download the full {work_pages}-page worksheet"
                + (f" with {key_pages} answer-key page{'s' if key_pages != 1 else ''}" if key_pages else "") + ".")
     heading("Worksheet preview", title, summary)
     with st.container(key="preview_actions", horizontal=True, gap="small"):
@@ -108,4 +107,5 @@ def render_preview():
         st.button("Change settings", on_click=go, args=("create",), key="chg_top")
         st.button("New worksheet", on_click=_new, key="new_top")
     _download_box(s, pdf, title)
+    st.html(f'<div class="preview-banner">Free worksheet preview ({shown} of {s.count} activities)</div>')
     _show_pages(svgs, 1)
