@@ -3,6 +3,14 @@
 Prices here are only text for visitors; the real price is set in Payhip. An empty url shows "Coming soon".
 """
 
+# Custom worksheet download, one Payhip product per activity count (fill in each `url`).
+CUSTOM_DOWNLOADS = {
+    5: {"price": "S$2", "url": ""},
+    10: {"price": "S$3.50", "url": ""},
+    15: {"price": "S$5", "url": ""},
+    20: {"price": "S$6", "url": ""},
+}
+
 PACKS = [
     {
         "title": "Numeracy Starter Pack",

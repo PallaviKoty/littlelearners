@@ -4,19 +4,27 @@ import html
 
 import streamlit as st
 
+from components.storybook import art_url, heading
 from data.shop import PACKS
+
+PACK_ART = {
+    "Numeracy Starter Pack": ("numeracy.webp", "butter"),
+    "Letters & Early Literacy Pack": ("literacy.webp", "sky"),
+    "Complete Worksheet Bundle": ("bundle.webp", "mint"),
+}
 
 
 def render_shop():
-    st.markdown("## Printable Packs")
-    st.caption("Ready-made worksheet packs to download, print and play at home.")
+    heading("Print & play", "Printable Packs",
+            "Ready-made worksheet packs to download, print and play at home.")
     cols = st.columns(len(PACKS))
     for col, pack in zip(cols, PACKS):
         with col:
-            price = f'<div style="font-weight:800;color:#D9480F;font-size:1.3rem">{html.escape(pack["price"])}</div>' \
-                if pack["price"] else ""
-            st.markdown(f'<div class="card cat"><h4>{html.escape(pack["title"])}</h4>'
-                        f'<p>{html.escape(pack["description"])}</p>{price}</div>', unsafe_allow_html=True)
+            image, tone = PACK_ART.get(pack["title"], ("storybook.svg", "lilac"))
+            price = f'<span class="pack-price">{html.escape(pack["price"])}</span>' if pack["price"] else ""
+            st.html(f'<article class="card pack {tone}"><img class="pack-art" src="{art_url(image)}" alt="">'
+                    f'<div class="pack-copy"><h2>{html.escape(pack["title"])}</h2>'
+                    f'<p>{html.escape(pack["description"])}</p>{price}</div></article>')
             if pack["url"]:
                 st.link_button("Get this pack", pack["url"], type="primary", width="stretch")
             else:

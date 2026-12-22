@@ -1,7 +1,13 @@
 [theme]
 base = "light"
-primaryColor = "#FF6B5B"
-backgroundColor = "#FFFDF9"
-secondaryBackgroundColor = "#FFF4E6"
-textColor = "#2D3142"
-font = "sans serif"
+primaryColor = "#A53E32"
+backgroundColor = "#FFFBF2"
+secondaryBackgroundColor = "#F3EBFB"
+textColor = "#35283A"
+borderColor = "#C7ADBD"
+font = "sans-serif"
+baseRadius = "large"
+buttonRadius = "full"
+showWidgetBorder = true
+paddingTop = "1rem"
+paddingBottom = "3rem"

@@ -50,7 +50,8 @@ For the optional picture check: `pip install -r requirements-dev.txt`.
 | `core/config.py` | Switches for future premium features (all off, no prices) |
 | `data/activity_library.py` | Categories, topics, themes and age/difficulty limits |
 | `data/questions.py` | Word lists, clues and creative prompts |
-| `assets/css/style.css` | Look and feel |
+| `.streamlit/config.toml` and `assets/css/style.css` | Widget theme, homepage call to action, and responsive layouts |
+| `assets/images/` | Local cartoon artwork for the app and Shop (not used in the PDFs) |
 
 The preview and the PDF come from the same drawing, so what you see is what prints.
 "Generate another" uses a new random seed; the same seed always gives the same worksheet.
@@ -76,12 +77,25 @@ Only use the built-in fonts and plain characters (no emoji) inside the PDF drawi
 
 ## Selling on Payhip
 
-Like the tinyplays app, products are fixed Payhip products opened with a link button (no license keys).
-Previewing worksheets is free. Printable packs are listed on the **Shop** page.
+Previewing worksheets is free. Printable packs are listed on the **Shop** page (fixed products, link buttons).
 
-1. Create each product in Payhip (digital product with the PDF uploaded) and copy its public link.
-2. Open `data/shop.py`, then fill in `url` (and `price`, `title`, `description`) for each pack.
-   A pack with an empty `url` shows "Coming soon". Prices are only text shown to visitors; Payhip sets the real price.
+Downloading a *custom* worksheet is paid: S$2 / 3.50 / 5 / 6 for 5 / 10 / 15 / 20 activities. Each tier is a Payhip
+product with **license keys** enabled. The buyer pays, receives a key by email, pastes it in the app, and the app
+verifies it with Payhip before enabling the PDF download.
+
+1. In Payhip create 4 digital products (one per tier), turn on "Generate license keys", copy each public link into
+   `CUSTOM_DOWNLOADS` in `data/shop.py`, and each product's secret key (Product -> Edit -> License keys) into
+   `.streamlit/secrets.toml` (git-ignored):
+
+       [payhip_secrets]
+       5 = "..."
+       10 = "..."
+       15 = "..."
+       20 = "..."
+
+   On Streamlit Community Cloud paste the same text into the app's Secrets settings.
+2. Pack products: create each in Payhip, then fill in `url` (and `price`, `title`, `description`) in `PACKS`.
+   A pack with an empty `url` shows "Coming soon".
 3. Add more packs by adding another entry to `PACKS`.
 ## Putting it online later (deployment guide)
 

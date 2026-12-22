@@ -10,14 +10,15 @@ def go(page):
 
 
 def render_nav():
-    left, right = st.columns([2, 3], vertical_alignment="center")
-    with left:
-        st.markdown('<div class="brand"><span class="dot"></span>Little Steps Studio</div>', unsafe_allow_html=True)
-    with right:
-        a, b, c = st.columns(3)
-        a.button("Home", key="nav_home", on_click=go, args=("home",), width="stretch")
-        b.button("Create", key="nav_create", on_click=go, args=("create",), width="stretch")
-        c.button("Shop", key="nav_shop", on_click=go, args=("shop",), width="stretch")
+    with st.container(key="studio_nav", horizontal=True, vertical_alignment="center",
+                      horizontal_alignment="distribute"):
+        st.markdown('<div class="brand"><span aria-hidden="true">🌈</span>Little Steps Studio</div>',
+                    unsafe_allow_html=True, width="content")
+        with st.container(horizontal=True, gap="xsmall", width="content"):
+            for label, page in (("Home", "home"), ("Create", "create"), ("Shop", "shop")):
+                active = st.session_state.page == page or (page == "create" and st.session_state.page == "preview")
+                st.button(label, key=f"nav_{page}", on_click=go, args=(page,),
+                          type="secondary" if active else "tertiary")
 
 
 def render_footer():

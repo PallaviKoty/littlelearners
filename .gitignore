@@ -5,3 +5,4 @@ __pycache__/
 .idea/
 *.log
 qa/
+.streamlit/secrets.toml
