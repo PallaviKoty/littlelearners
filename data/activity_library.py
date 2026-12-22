@@ -17,13 +17,13 @@ WORKSHEET_TYPES = [
 ]
 
 THEMES = {
-    "Animals": {"icons": ["cat", "bird", "fish", "bug", "whale"], "accent": "#FF8A5B", "tint": "#FFF1E8", "emoji": "🐱"},
-    "Nature": {"icons": ["flower", "tree", "sun", "cloud", "bug", "apple"], "accent": "#4CAF50", "tint": "#EAF7EA", "emoji": "🌳"},
+    "Animals": {"icons": ["cat", "bird", "fish", "bug", "whale", "bear", "fox", "bunny", "owl"], "accent": "#FF8A5B", "tint": "#FFF1E8", "emoji": "🐱"},
+    "Nature": {"icons": ["flower", "tree", "sun", "cloud", "bug", "apple", "owl", "bunny"], "accent": "#4CAF50", "tint": "#EAF7EA", "emoji": "🌳"},
     "Space": {"icons": ["rocket", "star", "moon", "planet", "sun"], "accent": "#7C5CE0", "tint": "#EFEAFF", "emoji": "🚀"},
     "Under the sea": {"icons": ["fish", "whale", "boat", "star", "sun"], "accent": "#2A9DD8", "tint": "#E6F4FC", "emoji": "🐠"},
     "Transport": {"icons": ["car", "bus", "boat", "rocket", "balloon"], "accent": "#E5484D", "tint": "#FDECEC", "emoji": "🚌"},
     "Dinosaurs": {"icons": ["dino", "egg", "tree", "sun", "cloud"], "accent": "#2E9E6B", "tint": "#E6F7EF", "emoji": "🦕"},
-    "Farm": {"icons": ["house", "apple", "tree", "sun", "bird", "carrot"], "accent": "#D9890B", "tint": "#FFF5DC", "emoji": "🚜"},
+    "Farm": {"icons": ["house", "apple", "tree", "sun", "bird", "carrot", "bunny"], "accent": "#D9890B", "tint": "#FFF5DC", "emoji": "🚜"},
     "Food": {"icons": ["apple", "cupcake", "carrot", "egg", "lemon"], "accent": "#E8508A", "tint": "#FFEAF2", "emoji": "🍎"},
     "Shapes and colours": {"icons": ["star", "heart", "balloon", "flower", "sun"], "accent": "#FF6B5B", "tint": "#FFF4E6", "emoji": "🔷"},
     "Fantasy": {"icons": ["castle", "crown", "star", "moon", "heart"], "accent": "#9B6BE0", "tint": "#F4ECFF", "emoji": "🏰"},
@@ -174,3 +174,4 @@ def available_types(category, topic, age):
     kinds = kinds_for(category, topic, age)
     types = [t for t in WORKSHEET_TYPES if any(KIND_INFO[k][0] == t for k in kinds)]
     return [MIXED_TYPE] + types
+
