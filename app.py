@@ -50,8 +50,8 @@ def render_home():
     st.markdown("### Something for every little learner")
     cols = st.columns(3)
     for i, (cat, info) in enumerate(CATEGORIES.items()):
-        cols[i % 3].markdown(f'<div class="card"><div class="big">{info["emoji"]}</div><h4>{cat}</h4>'
-                             f'<p>{info["blurb"]}</p></div><div style="height:.8rem"></div>', unsafe_allow_html=True)
+        cols[i % 3].markdown(f'<div class="card cat"><div class="big">{info["emoji"]}</div><h4>{cat}</h4>'
+                             f'<p>{info["blurb"]}</p></div>', unsafe_allow_html=True)
 
     st.markdown("### A peek at a worksheet")
     st.markdown(f'<div class="sheet" style="max-width:520px"><img alt="Sample worksheet" '

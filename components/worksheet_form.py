@@ -40,7 +40,7 @@ def render_form():
     for i, (cat, info) in enumerate(CATEGORIES.items()):
         with cols[i % 3]:
             chosen = s.category == cat
-            st.markdown(f'<div class="card"><div class="big">{info["emoji"]}</div><h4>{cat}</h4>'
+            st.markdown(f'<div class="card cat"><div class="big">{info["emoji"]}</div><h4>{cat}</h4>'
                         f'<p>{info["blurb"]}</p></div>', unsafe_allow_html=True)
             if st.button("Selected ✓" if chosen else "Choose", key=f"cat_{i}", type="primary" if chosen else "secondary",
                          width="stretch"):

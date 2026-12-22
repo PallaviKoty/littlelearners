@@ -7,6 +7,7 @@ import streamlit as st
 from core.pdf_generator import page_counts, worksheet_pdf, worksheet_svgs
 from core.worksheet_generator import generate_worksheet
 from components.navigation import go
+from components.paywall import is_unlocked, render_unlock_panel
 
 
 @st.cache_data(show_spinner=False, max_entries=20)
@@ -53,17 +54,23 @@ def render_preview():
     st.caption(f"{work_pages} page{'s' if work_pages != 1 else ''}"
                + (f" + {key_pages} answer-key page{'s' if key_pages != 1 else ''}" if key_pages else "")
                + "  ·  This preview matches the printed worksheet.")
+    unlocked = is_unlocked()
     a, b, c, d = st.columns(4)
-    a.download_button("⬇ Download PDF", pdf, file_name=_file_name(title), mime="application/pdf", type="primary",
-                      width="stretch", key="dl_top")
+    if unlocked:
+        a.download_button("⬇ Download PDF", pdf, file_name=_file_name(title), mime="application/pdf",
+                          type="primary", width="stretch", key="dl_top")
+    else:
+        a.button("🔒 Download PDF", disabled=True, width="stretch", key="dl_locked")
     b.button("🔄 Generate another", on_click=_another, width="stretch", key="again_top")
     c.button("⚙ Change settings", on_click=go, args=("create",), width="stretch", key="chg_top")
     d.button("✨ New worksheet", on_click=_new, width="stretch", key="new_top")
-
+    if not unlocked:
+        render_unlock_panel()
     st.write("")
     _show_pages(svgs[:work_pages], 1)
     if key_pages:
         with st.expander("Answer key (for grown-ups)"):
             _show_pages(svgs[work_pages:], work_pages + 1)
-    st.download_button("⬇ Download PDF", pdf, file_name=_file_name(title), mime="application/pdf", type="primary",
-                       width="stretch", key="dl_bottom")
+    if unlocked:
+        st.download_button("⬇ Download PDF", pdf, file_name=_file_name(title), mime="application/pdf",
+                           type="primary", width="stretch", key="dl_bottom")

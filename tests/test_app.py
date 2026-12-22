@@ -38,3 +38,13 @@ def test_generate_another_changes_the_seed():
     next(b for b in at.button if b.key == "again_top").click().run()
     assert at.session_state.seed == before + 1
     assert not at.exception
+
+
+def test_download_is_locked_until_paid():
+    at = run_app()
+    next(b for b in at.button if b.key == "cta").click().run()
+    next(b for b in at.button if b.key == "make").click().run()
+    assert not at.exception
+    assert any(b.key == "dl_locked" and b.disabled for b in at.button)
+    assert not at.get("download_button")
+

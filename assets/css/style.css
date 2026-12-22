@@ -3,7 +3,7 @@
   --ink: #2D3142; --muted: #5B6070;
 }
 .stApp { background: #FFFDF9; }
-.block-container { max-width: 1050px; padding-top: 1.2rem; padding-bottom: 3rem; }
+.block-container { max-width: 1050px; padding-top: 4rem; padding-bottom: 3rem; }
 h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
 
 .brand { font-size: 1.35rem; font-weight: 800; color: var(--coral); display: flex; align-items: center; gap: .5rem; }
@@ -16,7 +16,8 @@ h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
 .hero h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .7rem; }
 .hero p { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 34rem; }
 
-.card { background: #fff; border: 2px solid #F3E3C8; border-radius: 20px; padding: 1.1rem 1.2rem; height: 100%; }
+.card { min-height: 9.5rem; margin-bottom: .8rem; background: #fff; border: 2px solid #F3E3C8; border-radius: 20px; padding: 1.1rem 1.2rem; height: 100%; }
+.card.cat { min-height: 12.5rem; }
 .card h4 { margin: .2rem 0 .3rem; color: var(--ink); }
 .card p { margin: 0; color: var(--muted); font-size: .95rem; }
 .card .big { font-size: 2rem; }
