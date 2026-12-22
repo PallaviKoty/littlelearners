@@ -13,7 +13,7 @@ def validate_settings(s):
     if s.difficulty not in range(len(DIFFICULTIES)):
         problems.append("Please choose a difficulty.")
     if s.count not in ACTIVITY_COUNTS:
-        problems.append("Please choose 5, 10, 15 or 20 activities.")
+        problems.append("Please choose 5, 20, 30 or 50 activities.")
     if s.paper not in PAPER_SIZES:
         problems.append("Please choose A4 or US Letter.")
     if s.theme not in THEMES:

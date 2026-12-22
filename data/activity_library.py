@@ -6,7 +6,7 @@ BUILDERS there, then add its kind to KIND_INFO and to one or more topics below.
 
 AGE_GROUPS = ["3-4 years", "4-5 years", "5-6 years"]
 DIFFICULTIES = ["Easy", "Standard", "Challenge"]
-ACTIVITY_COUNTS = [5, 10, 15, 20]
+ACTIVITY_COUNTS = [5, 20, 30, 50]
 PAPER_SIZES = ["A4", "US Letter"]
 MIXED_TYPE = "Mixed practice"
 MIXED_TOPIC = "Mixed - all topics"

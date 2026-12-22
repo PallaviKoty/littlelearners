@@ -41,6 +41,6 @@ def test_network_error_rejected():
 
 
 def test_lookup_secret_and_prices():
-    assert lookup_secret(10, {"payhip_secrets": {"10": " x "}}) == "x"
+    assert lookup_secret(20, {"payhip_secrets": {"20": " x "}}) == "x"
     assert lookup_secret(5, {}) == ""
-    assert {k: v["price"] for k, v in CUSTOM_DOWNLOADS.items()} == {5: "S$2", 10: "S$3.50", 15: "S$5", 20: "S$6"}
+    assert {k: v["price"] for k, v in CUSTOM_DOWNLOADS.items()} == {20: "S$3.50", 30: "S$5", 50: "S$6"}

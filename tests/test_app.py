@@ -59,6 +59,14 @@ def test_preview_download_locked_until_licence_verified(monkeypatch):
     assert at.get("download_button")
 
 
+def test_five_activity_worksheet_downloads_free():
+    at = run_app()
+    next(b for b in at.button if b.key == "cta").click().run()
+    at.radio(key="f_count").set_value(5).run()
+    next(b for b in at.button if b.key == "make").click().run()
+    assert at.get("download_button")
+
+
 def test_preview_links_to_shop_and_has_no_free_download():
     at = run_app()
     next(b for b in at.button if b.key == "cta").click().run()

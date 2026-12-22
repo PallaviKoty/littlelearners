@@ -15,7 +15,7 @@ def reader(pdf):
 
 
 def test_pdf_is_valid_and_a4_by_default():
-    ws = generate_worksheet(Settings(count=10), seed=1)
+    ws = generate_worksheet(Settings(count=20), seed=1)
     pdf = worksheet_pdf(ws)
     assert pdf.startswith(b"%PDF")
     box = reader(pdf).pages[0].mediabox
@@ -34,7 +34,7 @@ def test_large_worksheet_has_several_pages():
 
 
 def test_answer_key_is_on_separate_pages():
-    ws = generate_worksheet(Settings(count=10, answer_key=True), seed=1)
+    ws = generate_worksheet(Settings(count=20, answer_key=True), seed=1)
     work, key = page_counts(ws)
     assert key >= 1
     assert len(reader(worksheet_pdf(ws)).pages) == work + key
@@ -66,7 +66,7 @@ def test_black_and_white_and_colour_both_work():
 
 
 def test_svg_preview_matches_page_count():
-    ws = generate_worksheet(Settings(count=10), seed=1)
+    ws = generate_worksheet(Settings(count=20), seed=1)
     work, key = page_counts(ws)
     svgs = worksheet_svgs(ws)
     assert len(svgs) == work + key

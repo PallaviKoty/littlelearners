@@ -16,7 +16,7 @@ class Settings:
     topic: str = MIXED_TOPIC
     wtype: str = MIXED_TYPE
     difficulty: int = 1               # 0 easy, 1 standard, 2 challenge
-    count: int = 10
+    count: int = 20
     paper: str = "A4"
     theme: str = "Animals"
     name: str = ""

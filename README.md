@@ -79,19 +79,18 @@ Only use the built-in fonts and plain characters (no emoji) inside the PDF drawi
 
 Previewing worksheets is free. Printable packs are listed on the **Shop** page (fixed products, link buttons).
 
-Downloading a *custom* worksheet is paid: S$2 / 3.50 / 5 / 6 for 5 / 10 / 15 / 20 activities. Each tier is a Payhip
+A custom worksheet with 5 activities downloads free. Larger ones are paid: S$3.50 / 5 / 6 for 20 / 30 / 50 activities. Each tier is a Payhip
 product with **license keys** enabled. The buyer pays, receives a key by email, pastes it in the app, and the app
 verifies it with Payhip before enabling the PDF download.
 
-1. In Payhip create 4 digital products (one per tier), turn on "Generate license keys", copy each public link into
+1. In Payhip create 3 digital products (one per tier), turn on "Generate license keys", copy each public link into
    `CUSTOM_DOWNLOADS` in `data/shop.py`, and each product's secret key (Product -> Edit -> License keys) into
    `.streamlit/secrets.toml` (git-ignored):
 
        [payhip_secrets]
-       5 = "..."
-       10 = "..."
-       15 = "..."
        20 = "..."
+       30 = "..."
+       50 = "..."
 
    On Streamlit Community Cloud paste the same text into the app's Secrets settings.
 2. Pack products: create each in Payhip, then fill in `url` (and `price`, `title`, `description`) in `PACKS`.

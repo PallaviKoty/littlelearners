@@ -7,6 +7,7 @@ import streamlit as st
 
 from core.pdf_generator import page_counts, worksheet_pdf, worksheet_svgs
 from core.worksheet_generator import generate_worksheet
+from core.config import FREE_DOWNLOAD_COUNT
 from components.navigation import go
 from components.storybook import heading
 
@@ -43,6 +44,11 @@ def _download_box(s, pdf, title):
     unlocked = st.session_state.setdefault("unlocked", {})
     token = (s.count, title)
     with st.container(key="download_box", border=True):
+        if s.count <= FREE_DOWNLOAD_COUNT:
+            st.download_button(f"Download PDF ({s.count} activities) · Free", pdf, file_name=_file_name(title),
+                               mime="application/pdf", type="primary", icon=":material/download:", key="dl_pdf")
+            st.caption("Want more activities? Choose 20, 30 or 50 activities for a bigger worksheet.")
+            return
         if unlocked.get(token):
             st.success("Payment confirmed. Your worksheet is ready.")
             st.download_button("Download PDF", pdf, file_name=_file_name(title), mime="application/pdf",

@@ -44,7 +44,7 @@ def test_selected_topic_is_respected():
 
 
 def test_same_seed_same_worksheet_different_seed_differs():
-    s = Settings(category="Numeracy", count=10)
+    s = Settings(category="Numeracy", count=20)
     a, b, c = (generate_worksheet(s, seed) for seed in (1, 1, 2))
     assert [x.sig for x in a.activities] == [x.sig for x in b.activities]
     assert [x.sig for x in a.activities] != [x.sig for x in c.activities]
